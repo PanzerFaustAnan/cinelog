@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets and local config
+.env
+.env.example
+
+# Node
+node_modules/
+dist/
+
+# personal watch history
+data/
