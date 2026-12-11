@@ -4,7 +4,7 @@ A web app where I keep track of the movies and series I've watched, plus a wishl
 
 I used to keep this list in Notepad, then in Google Sheets with an Apps Script form. That worked, but I was typing every title by hand and the only "info" was a Google search link. Cinelog replaces that: I search for a title, pick it, and the app pulls the poster, overview, ratings and links from TMDB for me.
 
-> **Status:** early development. The database runs in Docker and the API has a health check.
+> **Status:** early development. The database runs in Docker, its tables are created with Alembic, and the API has a health check.
 
 ## Planned stack
 
@@ -40,6 +40,7 @@ python -m venv .venv
 pip install -r backend/requirements.txt
 copy .env.example .env             # macOS / Linux: cp .env.example .env
 cd backend
+alembic upgrade head            # create or update the database tables
 uvicorn app.main:app --reload
 ```
 
