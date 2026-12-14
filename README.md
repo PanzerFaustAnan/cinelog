@@ -51,3 +51,18 @@ Then open http://localhost:8000/api/health. With the database running it answers
 ```
 
 If the database is down it answers with HTTP 503 and `"database": "unreachable"`. Interactive API docs are at http://localhost:8000/docs.
+
+## Running the tests
+
+The tests run against a separate PostgreSQL database, `cinelog_test`, so they never touch real data. Create it once (with the database container running):
+
+```bash
+docker compose exec db createdb -U cinelog cinelog_test
+```
+
+Then, from the `backend` folder:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
